@@ -1,0 +1,24 @@
+name: sync-note
+# note の新しい記事を、トップの「日々の気づき」とプロフィールの「プロジェクト実績」に1日1回入れる
+on:
+  schedule:
+    - cron: '0 21 * * *'   # 毎日 6:00 (日本時間)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/sync_note.py
+      - name: commit if changed
+        run: |
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "note の記事一覧を更新"
+          git push
