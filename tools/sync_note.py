@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""note の記事一覧 (RSS) を読み、トップの「日々の気づき」とプロフィールの「プロジェクト実績」のカードを書き換える。
+"""note の記事一覧 (RSS) を読み、はじめに (about) の「日々の気づき」とプロフィールの「プロジェクト実績」のカードを書き換える。
 Studio が自動で並べていたのと同じ規則で作る: 本文は HTML を外した文字の先頭100字、超えたら「...」。
 GitHub Actions から1日1回動かす (.github/workflows/sync-note.yml)。標準ライブラリだけで動く。"""
 import re, sys, html, urllib.request, pathlib
@@ -7,7 +7,7 @@ import re, sys, html, urllib.request, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TARGETS = [
     # ページ, RSS, カードを並べる枠の印, カードの印, 題名の印, 本文の印, 本文の後ろに付く文字
-    dict(page='index.html', rss='https://note.com/hideo_teramura/rss',
+    dict(page='about.html', rss='https://note.com/hideo_teramura/rss',
          box='c935813b', card='39508e1c', title='9b4e9519', body='31120eb7', tail=' '),
     dict(page='profile.html', rss='https://note.com/hideo_teramura/m/ma5065c11b312/rss',
          box='a1a6f423', card='843898cb', title='ef79d0d0', body='7567fa54', tail=''),
